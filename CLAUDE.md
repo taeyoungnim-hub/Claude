@@ -7,9 +7,9 @@ This file provides guidance for AI assistants (Claude Code and similar tools) wo
 ## Repository Overview
 
 **Repository:** taeyoungnim-hub/Claude
-**Status:** New repository — no source code has been committed yet.
+**Description:** Personalized AI Research Agent for Market Analysis & Business Intelligence
 
-This file will be updated as the codebase grows to reflect the actual structure, conventions, and workflows in use.
+A Python-based multi-model research agent that combines OpenAI GPT and Anthropic Claude to perform web research, local file analysis, and API data fetching — producing structured markdown reports.
 
 ---
 
@@ -121,15 +121,62 @@ When working in this repository, Claude Code and other AI assistants should:
 
 ---
 
-## Project Structure (to be populated)
-
-As files are added to this repository, update this section to reflect:
+## Project Structure
 
 ```
 /
-├── CLAUDE.md          # This file
-├── .env.example       # Environment variable template (when applicable)
-├── ...                # Add directories and files as they are created
+├── CLAUDE.md              # This file
+├── .env.example           # Environment variable template
+├── .gitignore             # Git ignore rules
+├── requirements.txt       # Python dependencies
+├── main.py                # CLI entry point
+├── agent/
+│   ├── __init__.py
+│   ├── config.py          # Configuration management
+│   ├── core.py            # Agent orchestrator
+│   ├── models.py          # Multi-model router (GPT + Claude)
+│   ├── report.py          # Markdown report generator
+│   └── tools/
+│       ├── __init__.py
+│       ├── web_search.py  # Web search & scraping
+│       ├── file_analyzer.py  # CSV/Excel/JSON analysis
+│       └── data_fetcher.py   # REST API data fetching
+├── tests/
+│   ├── __init__.py
+│   ├── test_config.py
+│   ├── test_models.py
+│   ├── test_tools.py
+│   └── test_report.py
+└── reports/               # Generated report output (gitignored)
+```
+
+## Running the Agent
+
+```bash
+# Install dependencies
+pip install -r requirements.txt
+
+# Set up environment variables
+cp .env.example .env
+# Edit .env with your API keys
+
+# Interactive mode
+python main.py
+
+# Single query mode
+python main.py "한국 전기차 시장 경쟁사 분석"
+
+# With local file analysis
+python main.py "매출 트렌드 분석" --file data.csv
+
+# With specific URL
+python main.py "시장 동향 요약" --url https://example.com/report
+```
+
+## Running Tests
+
+```bash
+pytest tests/ -v
 ```
 
 ---
